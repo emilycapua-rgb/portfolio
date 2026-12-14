@@ -10,6 +10,12 @@ from hashlib import sha256
 import concurrent.futures, traceback, re
 from dataclasses import dataclass, asdict
 from typing import Any, Optional
+from pathlib import Path
+
+# Add repository root to Python's import path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 if __name__ == "__main__":
     from progress_bar import ProgressBar
